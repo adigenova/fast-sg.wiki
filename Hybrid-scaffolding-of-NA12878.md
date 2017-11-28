@@ -1,7 +1,7 @@
 ##  Fast-SG inputs 
 
 ### Illumina assembly
-we used the DISCOVARdenovo illumina assembly of NA12878 as input, we donwloaded the assembly from:
+We used the DISCOVARdenovo illumina assembly of NA12878 as input, we donwloaded the assembly from:
 
 `wget ftp://ftp.broadinstitute.org/pub/crd/Discovar/assemblies/51400.newchem/a.lines.fasta -O NA12878.asm.fa`
 
