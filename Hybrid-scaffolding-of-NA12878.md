@@ -6,7 +6,7 @@ We used the DISCOVARdenovo illumina assembly of NA12878 as input, we donwloaded 
 `wget ftp://ftp.broadinstitute.org/pub/crd/Discovar/assemblies/51400.newchem/a.lines.fasta -O NA12878.asm.fa`
 
 ### Nanopore reads
-We downloaded the ultra-long nanopore reads([rel4](https://github.com/nanopore-wgs-consortium/NA12878#rel4)) produced by [Jain et al](https://www.biorxiv.org/content/early/2017/04/20/128835) for NA12878. The files obtained were the followings (wget):
+We downloaded the ultra-long nanopore reads ([rel4](https://github.com/nanopore-wgs-consortium/NA12878#rel4)) produced by [Jain et al](https://www.biorxiv.org/content/early/2017/04/20/128835) for NA12878. The files obtained were the followings (wget):
  
 * http://s3.amazonaws.com/nanopore-human-wgs/rel4-nanopore-wgs-16056159-FAF15665.fastq.gz
 * http://s3.amazonaws.com/nanopore-human-wgs/rel4-nanopore-wgs-17958431-FAF13748.fastq.gz
