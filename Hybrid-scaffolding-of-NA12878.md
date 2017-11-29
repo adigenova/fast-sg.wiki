@@ -41,7 +41,7 @@ Then, all FASTQ files were concatenated and the reads were rename using the foll
 ## Running FAST-SG
 
 ### FAST-SG configuration file
-For scaffolding the DISCOVARdenovo assembly we extracted 20 synthetic mate pair using Fast-SG from the ultra-long Nanopore reads. The synthetic libraries ranged from 2Kb to 180Kb (BAC size). The following configuration file (space separated) was used:
+For scaffolding the DISCOVARdenovo assembly we extracted 20 synthetic mate pair libraries using FAST-SG from the ultra-long Nanopore reads. The synthetic libraries ranged from 2Kb to 180Kb (BAC size). The following configuration file (space separated) was used:
 
 ultra-long-conf.txt:
 
@@ -125,4 +125,5 @@ You should obtain a boxplot like this:
 
 
 ## Scaffolding the genome using the synthetic libraries
+
 
