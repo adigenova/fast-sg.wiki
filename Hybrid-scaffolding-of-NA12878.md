@@ -2,20 +2,20 @@
 
 ## Table of Contents
 
- + [FAST-SG inputs ](#fastsg-inputs-)
+ + [FAST\-SG inputs](#fast\-sg-inputs)
     + [Illumina assembly](#illumina-assembly)
     + [Nanopore reads](#nanopore-reads)
-  + [Running FAST-SG](#running-fastsg)
-    + [FAST-SG configuration file](#fastsg-configuration-file)
-    + [FAST-SG command](#fastsg-command)
-    + [FAST-SG output](#fastsg-output)
-    + [Useful information in the log file produced by Fast-SG](#useful-information-in-the-log-file-produced-by-fastsg)
-    + [Boxplot of the synthetic libraries extracted by FAST-SG](#boxplot-of-the-synthetic-libraries-extracted-by-fastsg)
+  + [Run FAST-SG](#run-fast\-sg)
+    + [FAST-SG configuration file](#fast\-sg-configuration-file)
+    + [FAST-SG command](#fast\-sg-command)
+    + [FAST-SG output](#fast\-sg-output)
+    + [Useful information in the log file produced by FAST-SG](#useful-information-in-the-log-file-produced-by-fast\-sg)
+    + [Boxplot of the synthetic libraries extracted by FAST-SG](#boxplot-of-the-synthetic-libraries-extracted-by-fast\-sg)
   + [Scaffolding NA12878 using the synthetic libraries](#scaffolding-na12878-using-the-synthetic-libraries)
     + [Preparing the SAM files for ScaffMatch](#preparing-the-sam-files-for-scaffmatch)
-    + [Running ScaffMatch](#running-scaffmatch)
+    + [Run ScaffMatch](#run-scaffmatch)
 
-## FAST-SG inputs 
+## FAST-SG inputs
 
 ### Illumina assembly
 We used the DISCOVARdenovo illumina assembly of NA12878 as input, we donwloaded the assembly from:
@@ -55,7 +55,7 @@ Then, all FASTQ files were concatenated and the reads were rename using the foll
 
 `zcat *.fastq.gz | awk 'BEGIN{h=1;s=2;i=1}{if(NR==h){print ">ONT_"i; h+=4;i++;} if(NR == s){print $0; s+=4;}}' | fold | gzip > ULTRA-LONG-RENAME-FOLD.fa.gz`
 
-## Running FAST-SG
+## Run FAST-SG
 
 ### FAST-SG configuration file
 For scaffolding the DISCOVARdenovo assembly we extracted 20 synthetic mate pair libraries using FAST-SG from the ultra-long Nanopore reads. The synthetic libraries ranged from 2Kb to 180Kb (BAC size). The following configuration file (space separated) was used:
@@ -85,7 +85,7 @@ ultra_ont_raw.I70000.fast-sg_K22.sam ultra_ont_raw.I80000.fast-sg_K22.sam
 ultra_ont_raw.I100000.fast-sg_K22.sam ultra_ont_raw.I120000.fast-sg_K22.sam  
 ultra_ont_raw.I150000.fast-sg_K22.sam ultra_ont_raw.I180000.fast-sg_K22.sam  
 
-### Useful information in the log file produced by Fast-SG
+### Useful information in the log file produced by FAST-SG
 The log file ("NA12878.fastsg.log") contains useful information about the insert size estimation of each synthetic library:
 
 Estimating insert-sizes using 1000 long reads  
@@ -151,7 +151,7 @@ First, we splitted the SAM files in forward and reverse using the following comm
 
 where [fastSG2scaff.awk](https://github.com/adigenova/fast-sg/blob/master/misc/fastSG2scaff.awk) is a script provided in the FAST-SG source code. The result of the previous command is two SAM files **ultra_ont_raw.I2000.fast-sg_K22.fwd.sam** and **ultra_ont_raw.I2000.fast-sg_K22.rev.sam**. We need to split each of the synthetic libraries created by FAST-SG.
 
-### Running ScaffMatch
+### Run ScaffMatch
 
 To run [ScaffMatch V0.9](http://alan.cs.gsu.edu/NGS/?q=content/scaffmatch) we need to provide the average insert size (-i), the standard deviation (-s) and the orientation for each synthetic library. The standard deviation was set to 10% of the average insert size estimated by FAST-SG for each synthetic library (see log file), the ScaffMatch command was the following:
 
