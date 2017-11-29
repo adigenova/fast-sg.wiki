@@ -5,6 +5,14 @@ We used the DISCOVARdenovo illumina assembly of NA12878 as input, we donwloaded 
 
 `wget ftp://ftp.broadinstitute.org/pub/crd/Discovar/assemblies/51400.newchem/a.lines.fasta -O NA12878.asm.fa`
 
+Then we selected the contigs larger than 2kb using the followings commands:
+
+`samtools faidx NA12878.asm.fa`
+
+`sort -rn -k2,2 NA12878.asm.fa.fai | awk '{if($2 >=2000){print $1}}' > NA12878.asm.2kb.lst`
+
+`samtools faidx NA12878.asm.fa $(cat NA12878.asm.2kb.lst | xargs) > NA12878.asm.2kb.fa`
+
 ### Nanopore reads
 We downloaded the ultra-long nanopore reads ([rel4](https://github.com/nanopore-wgs-consortium/NA12878#rel4)) produced by [Jain et al](https://www.biorxiv.org/content/early/2017/04/20/128835) for NA12878. The flow cell used were the followings:
  
@@ -31,4 +39,3 @@ Then, all FASTQ files were concatenated and the reads were rename using the foll
 `zcat *.fastq.gz | awk 'BEGIN{h=1;s=2;i=1}{if(NR==h){print ">ONT_"i; h+=4;i++;} if(NR ==s){print ; s+=4;}}' | fold | gzip > ULTRA-LONG-RENAME-FOLD.fa.gz `
 
 ## Running Fast-SG
-
