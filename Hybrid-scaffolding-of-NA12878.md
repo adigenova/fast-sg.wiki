@@ -1,4 +1,4 @@
-##  Fast-SG inputs 
+##  FAST-SG inputs 
 
 ### Illumina assembly
 We used the DISCOVARdenovo illumina assembly of NA12878 as input, we donwloaded the assembly from:
@@ -38,23 +38,23 @@ Then, all FASTQ files were concatenated and the reads were rename using the foll
 
 `zcat *.fastq.gz | awk 'BEGIN{h=1;s=2;i=1}{if(NR==h){print ">ONT_"i; h+=4;i++;} if(NR == s){print $0; s+=4;}}' | fold | gzip > ULTRA-LONG-RENAME-FOLD.fa.gz`
 
-## Running Fast-SG
+## Running FAST-SG
 
-### Fast-SG configuration file
+### FAST-SG configuration file
 For scaffolding the DISCOVARdenovo assembly we extracted 20 synthetic mate pair using Fast-SG from the ultra-long Nanopore reads. The synthetic libraries ranged from 2Kb to 180Kb (BAC size). The following configuration file (space separated) was used:
 
 ultra-long-conf.txt:
 
 _long ultra_ont_raw ULTRA-LONG-RENAME-FOLD.fa.gz 2000,4000,6000,8000,10000,12000,14000,16000,18000,20000,30000,40000,50000,60000,70000,80000,100000,120000,150000,180000 1_ 
 
-## Fast-SG command
+### FAST-SG command
 We run Fast-SG using the  following command :
 
 `FAST-SG.pl -k 22 -l ultra-long-conf.txt –r NA12878.asm.2kb.fa -p  NA12878-ultra –t 20 > NA12878.fastsg.log `
 
 We used a k-mer size of 22 (-k 22), 20 CPUs(-t 20) and default options for long reads. We recommend use k-mer sizes in the range of 15-22 for uncorrected long reads. If the long reads are error corrected (i.e using illuminate reads) you can increase the k-mer size. 
 
-## Fast-SG output
+### FAST-SG output
 The Fast-SG output correspond to a sam file for each synthetic library, in this case the following SAM files were produced:
 
 ultra_ont_raw.I2000.fast-sg_K22.sam ultra_ont_raw.I4000.fast-sg_K22.sam  
@@ -94,7 +94,7 @@ insert-size  d=150000 observed average insert-size 159463
 insert-size  d=180000 observed average insert-size 191339   
 End of insert-size inference long reads  
 
-## Boxplot of the synthetic libraries extracted by FAST-SG
+### Boxplot of the synthetic libraries extracted by FAST-SG
 
 The insert sizes were computed using the following commands (get-insert-size.sh):
 
@@ -125,5 +125,4 @@ You should obtain a boxplot like this:
 
 
 ## Scaffolding the genome using the synthetic libraries
-
 
