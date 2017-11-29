@@ -34,7 +34,7 @@ We downloaded the ultra-long nanopore reads ([rel4](https://github.com/nanopore-
 | FAF05869 | Ligation | [FASTQ](http://s3.amazonaws.com/nanopore-human-wgs/rel4-nanopore-wgs-87644245-FAF05869.fastq.gz)   |
 
 
-Then, all FASTQ files were concatenated and the reads were rename using the following comand:
+Then, all FASTQ files were concatenated and the reads were rename using the following command:
 
 `zcat *.fastq.gz | awk 'BEGIN{h=1;s=2;i=1}{if(NR==h){print ">ONT_"i; h+=4;i++;} if(NR == s){print $0; s+=4;}}' | fold | gzip > ULTRA-LONG-RENAME-FOLD.fa.gz`
 
