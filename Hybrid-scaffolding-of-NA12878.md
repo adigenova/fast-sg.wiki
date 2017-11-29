@@ -41,8 +41,87 @@ Then, all FASTQ files were concatenated and the reads were rename using the foll
 ## Running Fast-SG
 
 ### Fast-SG configuration file
-For scaffolding the DISCOVARdenovo assembly we extracted 20 synthetic mate pair from the ultra-long Nanopore reads using Fast-SG. The synthetic libraries ranged from 2Kb to 180Kb (BAC size). We used the following configuration file (space separated):
+For scaffolding the DISCOVARdenovo assembly we extracted 20 synthetic mate pair using Fast-SG from the ultra-long Nanopore reads. The synthetic libraries ranged from 2Kb to 180Kb (BAC size). The following configuration file (space separated) was used:
+
+ultra-long-conf.txt:
 
 _long ultra_ont_raw ULTRA-LONG-RENAME-FOLD.fa.gz 2000,4000,6000,8000,10000,12000,14000,16000,18000,20000,30000,40000,50000,60000,70000,80000,100000,120000,150000,180000 1_ 
 
 ## Fast-SG command
+We run Fast-SG using the  following command :
+
+`FAST-SG.pl -k 22 -l ultra-long-conf.txt –r NA12878.asm.2kb.fa -p  NA12878-ultra –t 20 > NA12878.fastsg.log `
+
+We used a k-mer size of 22 (-k 22), 20 CPUs(-t 20) and default options for long reads. We recommend use k-mer sizes in the range of 15-22 for uncorrected long reads. If the long reads are error corrected (i.e using illuminate reads) you can increase the k-mer size. 
+
+## Fast-SG output
+The Fast-SG output correspond to a sam file for each synthetic library, in this case the following SAM files were produced:
+
+ultra_ont_raw.I2000.fast-sg_K22.sam ultra_ont_raw.I4000.fast-sg_K22.sam  
+ultra_ont_raw.I6000.fast-sg_K22.sam ultra_ont_raw.I8000.fast-sg_K22.sam  
+ultra_ont_raw.I10000.fast-sg_K22.sam ultra_ont_raw.I12000.fast-sg_K22.sam  
+ultra_ont_raw.I14000.fast-sg_K22.sam ultra_ont_raw.I16000.fast-sg_K22.sam  
+ultra_ont_raw.I18000.fast-sg_K22.sam ultra_ont_raw.I20000.fast-sg_K22.sam  
+ultra_ont_raw.I30000.fast-sg_K22.sam ultra_ont_raw.I40000.fast-sg_K22.sam  
+ultra_ont_raw.I50000.fast-sg_K22.sam ultra_ont_raw.I60000.fast-sg_K22.sam  
+ultra_ont_raw.I70000.fast-sg_K22.sam ultra_ont_raw.I80000.fast-sg_K22.sam  
+ultra_ont_raw.I100000.fast-sg_K22.sam ultra_ont_raw.I120000.fast-sg_K22.sam  
+ultra_ont_raw.I150000.fast-sg_K22.sam ultra_ont_raw.I180000.fast-sg_K22.sam  
+
+### Useful information in the log file produced by Fast-SG
+The log file ("NA12878.fastsg.log") contains useful information about the insert size estimation of each synthetic library:
+
+Estimating insert-sizes using 1000 number of long reads  
+insert-size  d=2000 observed average insert-size 2010 lower=1840 upper=16564 total obs=14724  
+insert-size  d=4000 observed average insert-size 4166 lower=1707 upper=15368 total obs=13661  
+insert-size  d=6000 observed average insert-size 6323 lower=1610 upper=14493 total obs=12883  
+insert-size  d=8000 observed average insert-size 8478 lower=1510 upper=13590 total obs=12080  
+insert-size  d=10000 observed average insert-size 10636 lower=1441 upper=12970 total obs=11529  
+insert-size  d=12000 observed average insert-size 12793 lower=1377 upper=12398 total obs=11021  
+insert-size  d=14000 observed average insert-size 14950 lower=1317 upper=11858 total obs=10541  
+insert-size  d=16000 observed average insert-size 17106 lower=1247 upper=11227 total obs=9980  
+insert-size  d=18000 observed average insert-size 19259 lower=1196 upper=10769 total obs=9573  
+insert-size  d=20000 observed average insert-size 21414 lower=1143 upper=10290 total obs=9147  
+insert-size  d=30000 observed average insert-size 32169 lower=943 upper=8488 total obs=7545  
+insert-size  d=40000 observed average insert-size 42912 lower=783 upper=7048 total obs=6265  
+insert-size  d=50000 observed average insert-size 53641 lower=659 upper=5931 total obs=5272  
+insert-size  d=60000 observed average insert-size 64340 lower=548 upper=4934 total obs=4386  
+insert-size  d=70000 observed average insert-size 74955 lower=457 upper=4120 total obs=3663  
+insert-size  d=80000 observed average insert-size 85557 lower=389 upper=3508 total obs=3119  
+insert-size  d=100000 observed average insert-size 106753 lower=268 upper=2412 total obs=2144  
+insert-size  d=120000 observed average insert-size 127813 lower=187 upper=1683 total obs=1496  
+insert-size  d=150000 observed average insert-size 159463 lower=123 upper=1115 total obs=992  
+insert-size  d=180000 observed average insert-size 191339 lower=100 upper=904 total obs=804  
+End of insert-size inference long reads  
+
+## Boxplot of the synthetic libraries extracted by FAST-SG
+
+The boxplot was drawn using a total of 900,000 insert sizes from read-pairs mapped within contigs for each synthetic library (sam files). The percentage of outliers detected ranged from a minimum of 1.19% and a maximum of 11.56% for 2kb and 180kb respectively.
+
+The insert sizes were computed using the following commands (get-insert-size.sh):
+
+`egrep -v "^@"  $1 |awk '{fwd=$1 ;ctg=$3; start=$4; getline; if(ctg != $3){}else{ v=start-$4; if(v < 0){v=v*-1;};print v}}' | head -n 900000 > $1.insert.txt`
+
+where $1 is the sam file created for each synthetic library.
+
+Finally, we can use the insert size files (*.insert.txt) to compose a boxplot using the following R code:
+
+`files=read.table(file="files-sort.txt")`  
+`pdf(file="Insert-Human.pdf")`  
+`par(mfrow=c(5,4),mar=c(1, 4, 2, 1))`  
+`n<-c("2kb","4kb","6kb","8kb","10kb","12kb","14kb",`  
+`"16kb","18kb","20kb","30kb","40kb","50kb","60kb","70kb",`  
+`"80kb","100kb","120kb","150kb","180kb")`  
+`for(i in 1:length(files$V1)){`  
+`  b[i]=read.table(file=as.vector(files$V1[i]))`  
+`  boxplot(b[[i]],outline=F,ylab="Insert size (kb)",las=2,boxwex=0.3,col=color[i])`  
+`}`  
+`dev.off()`  
+
+You should obtain a plot like this:
+
+
+
+
+
+
