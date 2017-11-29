@@ -120,7 +120,7 @@ Finally, we can use the insert size files (*.insert.txt) to compose a boxplot us
 
 You should obtain a plot like this:
 
-
+![Insert sizes for NA12878](https://github.com/adigenova/fast-sg/blob/master/misc/img/NA12878-SML.png)
 
 
 
