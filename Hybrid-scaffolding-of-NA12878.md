@@ -96,8 +96,6 @@ End of insert-size inference long reads
 
 ## Boxplot of the synthetic libraries extracted by FAST-SG
 
-The boxplot was drawn using a total of 900,000 insert sizes from read-pairs mapped within contigs for each synthetic library (sam files). The percentage of outliers detected ranged from a minimum of 1.19% and a maximum of 11.56% for 2kb and 180kb respectively.
-
 The insert sizes were computed using the following commands (get-insert-size.sh):
 
 `egrep -v "^@"  $1 |awk '{fwd=$1 ;ctg=$3; start=$4; getline; if(ctg != $3){}else{ v=start-$4; if(v < 0){v=v*-1;};print v}}' | head -n 900000 > $1.insert.txt`
@@ -118,9 +116,14 @@ Finally, we can use the insert size files (*.insert.txt) to compose a boxplot us
 `}`  
 `dev.off()`  
 
-You should obtain a plot like this:
+
+The boxplot was drawn using a total of 900,000 insert sizes from read-pairs mapped within contigs for each synthetic library (sam files). The percentage of outliers detected ranged from a minimum of 1.19% and a maximum of 11.56% for 2kb and 180kb respectively.
+
+You should obtain a boxplot like this:
 
 ![Insert sizes for NA12878](https://github.com/adigenova/fast-sg/blob/master/misc/img/NA12878-SML.png)
 
+
+## Scaffolding the genome using the synthetic libraries
 
 
