@@ -124,6 +124,15 @@ You should obtain a boxplot like this:
 ![Insert sizes for NA12878](https://github.com/adigenova/fast-sg/blob/master/misc/img/NA12878-SML.png)
 
 
-## Scaffolding the genome using the synthetic libraries
+## Scaffolding NA12878 using the synthetic libraries
+The synthetic mate pair libraries extracted by FAST-SG were used to feed ScaffMatch (Short read scaffolder). 
+### Preparing the SAM files for ScaffMatch
 
+First, we splitted the SAM files in forward and reverse using the following command:
+
+`awk -f fastSG2scaff.awk -v name=$(basename ultra_ont_raw.I2000.fast-sg_K22.sam) -v k=22 ultra_ont_raw.I2000.fast-sg_K22.sam`
+
+where [fastSG2scaff.awk](https://github.com/adigenova/fast-sg/blob/master/misc/fastSG2scaff.awk) is a script provided in FAST-SG source code. The result of the previous command will be two SAM files **ultra_ont_raw.I2000.fast-sg_K22.fwd.sam** and **ultra_ont_raw.I2000.fast-sg_K22.rev.sam**. We need to split each of the synthetic libraries created by FAST-SG.
+
+### Running ScaffMatch
 
