@@ -36,6 +36,6 @@ We downloaded the ultra-long nanopore reads ([rel4](https://github.com/nanopore-
 
 Then, all FASTQ files were concatenated and the reads were rename using the following comand:
 
-`zcat *.fastq.gz | awk 'BEGIN{h=1;s=2;i=1}{if(NR==h){print ">ONT_"i; h+=4;i++;} if(NR ==s){print ; s+=4;}}' | fold | gzip > ULTRA-LONG-RENAME-FOLD.fa.gz `
+`zcat *.fastq.gz | awk 'BEGIN{h=1;s=2;i=1}{if(NR==h){print ">ONT_"i; h+=4;i++;} if(NR == s){print $0; s+=4;}}' | fold | gzip > ULTRA-LONG-RENAME-FOLD.fa.gz`
 
 ## Running Fast-SG
