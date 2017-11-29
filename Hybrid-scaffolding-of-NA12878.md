@@ -1,3 +1,16 @@
+  + [FAST-SG inputs ](#fastsg-inputs-)
+    + [Illumina assembly](#illumina-assembly)
+    + [Nanopore reads](#nanopore-reads)
+  + [Running FAST-SG](#running-fastsg)
+    + [FAST-SG configuration file](#fastsg-configuration-file)
+    + [FAST-SG command](#fastsg-command)
+    + [FAST-SG output](#fastsg-output)
+    + [Useful information in the log file produced by Fast-SG](#useful-information-in-the-log-file-produced-by-fastsg)
+    + [Boxplot of the synthetic libraries extracted by FAST-SG](#boxplot-of-the-synthetic-libraries-extracted-by-fastsg)
+  + [Scaffolding NA12878 using the synthetic libraries](#scaffolding-na12878-using-the-synthetic-libraries)
+    + [Preparing the SAM files for ScaffMatch](#preparing-the-sam-files-for-scaffmatch)
+    + [Running ScaffMatch](#running-scaffmatch)
+
 ##  FAST-SG inputs 
 
 ### Illumina assembly
