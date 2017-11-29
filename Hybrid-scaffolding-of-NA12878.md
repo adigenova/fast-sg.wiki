@@ -71,27 +71,27 @@ ultra_ont_raw.I150000.fast-sg_K22.sam ultra_ont_raw.I180000.fast-sg_K22.sam
 ### Useful information in the log file produced by Fast-SG
 The log file ("NA12878.fastsg.log") contains useful information about the insert size estimation of each synthetic library:
 
-Estimating insert-sizes using 1000 number of long reads  
-insert-size  d=2000 observed average insert-size 2010 lower=1840 upper=16564 total obs=14724  
-insert-size  d=4000 observed average insert-size 4166 lower=1707 upper=15368 total obs=13661  
-insert-size  d=6000 observed average insert-size 6323 lower=1610 upper=14493 total obs=12883  
-insert-size  d=8000 observed average insert-size 8478 lower=1510 upper=13590 total obs=12080  
-insert-size  d=10000 observed average insert-size 10636 lower=1441 upper=12970 total obs=11529  
-insert-size  d=12000 observed average insert-size 12793 lower=1377 upper=12398 total obs=11021  
-insert-size  d=14000 observed average insert-size 14950 lower=1317 upper=11858 total obs=10541  
-insert-size  d=16000 observed average insert-size 17106 lower=1247 upper=11227 total obs=9980  
-insert-size  d=18000 observed average insert-size 19259 lower=1196 upper=10769 total obs=9573  
-insert-size  d=20000 observed average insert-size 21414 lower=1143 upper=10290 total obs=9147  
-insert-size  d=30000 observed average insert-size 32169 lower=943 upper=8488 total obs=7545  
-insert-size  d=40000 observed average insert-size 42912 lower=783 upper=7048 total obs=6265  
-insert-size  d=50000 observed average insert-size 53641 lower=659 upper=5931 total obs=5272  
-insert-size  d=60000 observed average insert-size 64340 lower=548 upper=4934 total obs=4386  
-insert-size  d=70000 observed average insert-size 74955 lower=457 upper=4120 total obs=3663  
-insert-size  d=80000 observed average insert-size 85557 lower=389 upper=3508 total obs=3119  
-insert-size  d=100000 observed average insert-size 106753 lower=268 upper=2412 total obs=2144  
-insert-size  d=120000 observed average insert-size 127813 lower=187 upper=1683 total obs=1496  
-insert-size  d=150000 observed average insert-size 159463 lower=123 upper=1115 total obs=992  
-insert-size  d=180000 observed average insert-size 191339 lower=100 upper=904 total obs=804  
+Estimating insert-sizes using 1000 long reads  
+insert-size  d=2000 observed average insert-size 2010   
+insert-size  d=4000 observed average insert-size 4166   
+insert-size  d=6000 observed average insert-size 6323   
+insert-size  d=8000 observed average insert-size 8478   
+insert-size  d=10000 observed average insert-size 10636    
+insert-size  d=12000 observed average insert-size 12793   
+insert-size  d=14000 observed average insert-size 14950    
+insert-size  d=16000 observed average insert-size 17106   
+insert-size  d=18000 observed average insert-size 19259   
+insert-size  d=20000 observed average insert-size 21414   
+insert-size  d=30000 observed average insert-size 32169   
+insert-size  d=40000 observed average insert-size 42912   
+insert-size  d=50000 observed average insert-size 53641   
+insert-size  d=60000 observed average insert-size 64340   
+insert-size  d=70000 observed average insert-size 74955   
+insert-size  d=80000 observed average insert-size 85557   
+insert-size  d=100000 observed average insert-size 106753   
+insert-size  d=120000 observed average insert-size 127813   
+insert-size  d=150000 observed average insert-size 159463   
+insert-size  d=180000 observed average insert-size 191339   
 End of insert-size inference long reads  
 
 ## Boxplot of the synthetic libraries extracted by FAST-SG
@@ -119,7 +119,6 @@ Finally, we can use the insert size files (*.insert.txt) to compose a boxplot us
 `dev.off()`  
 
 You should obtain a plot like this:
-
 
 
 
