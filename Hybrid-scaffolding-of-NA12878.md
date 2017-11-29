@@ -39,3 +39,10 @@ Then, all FASTQ files were concatenated and the reads were rename using the foll
 `zcat *.fastq.gz | awk 'BEGIN{h=1;s=2;i=1}{if(NR==h){print ">ONT_"i; h+=4;i++;} if(NR == s){print $0; s+=4;}}' | fold | gzip > ULTRA-LONG-RENAME-FOLD.fa.gz`
 
 ## Running Fast-SG
+
+### Fast-SG configuration file
+For scaffolding the DISCOVARdenovo assembly we extracted 20 synthetic mate pair from the ultra-long Nanopore reads using Fast-SG. The synthetic libraries ranged from 2Kb to 180Kb (BAC size). We used the following configuration file (space separated):
+
+_long ultra_ont_raw ULTRA-LONG-RENAME-FOLD.fa.gz 2000,4000,6000,8000,10000,12000,14000,16000,18000,20000,30000,40000,50000,60000,70000,80000,100000,120000,150000,180000 1_ 
+
+## Fast-SG command
