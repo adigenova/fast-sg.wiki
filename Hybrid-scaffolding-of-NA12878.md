@@ -64,7 +64,7 @@ ultra-long-conf.txt:
 _long ultra_ont_raw ULTRA-LONG-RENAME-FOLD.fa.gz 2000,4000,6000,8000,10000,12000,14000,16000,18000,20000,30000,40000,50000,60000,70000,80000,100000,120000,150000,180000 1_ 
 
 ### FAST-SG command
-We run Fast-SG using the  following command :
+We run Fast-SG using the following command :
 
 `FAST-SG.pl -k 22 -l ultra-long-conf.txt –r NA12878.asm.2kb.fa -p  NA12878-ultra –t 20 > NA12878.fastsg.log `
 
@@ -133,7 +133,7 @@ Finally, we can use the insert size files (*.insert.txt) to compose a boxplot us
 `dev.off()`  
 
 
-The boxplot was drawn using a total of 900,000 insert sizes from read-pairs mapped within contigs for each synthetic library (sam files). The percentage of outliers detected ranged from a minimum of 1.19% and a maximum of 11.56% for 2kb and 180kb respectively.
+The boxplot is draw using a total of 900,000 insert sizes from read pairs mapped within contigs for each synthetic library (SAM files). The percentage of outliers detected ranged from a minimum of 1.19% and a maximum of 11.56% for 2kb and 180kb respectively.
 
 You should obtain a boxplot like this:
 
@@ -141,14 +141,14 @@ You should obtain a boxplot like this:
 
 
 ## Scaffolding NA12878 using the synthetic libraries
-The synthetic mate pair libraries extracted by FAST-SG were used to feed ScaffMatch (Short read scaffolder). 
+The synthetic mate pair libraries extracted by FAST-SG were used to feed ScaffMatch (short read scaffolder). 
 ### Preparing the SAM files for ScaffMatch
 
-First, we splitted the SAM files in forward and reverse using the following command:
+First, we need to split the SAM files in forward and reverse using the following command:
 
 `awk -f fastSG2scaff.awk -v name=$(basename ultra_ont_raw.I2000.fast-sg_K22.sam) -v k=22 ultra_ont_raw.I2000.fast-sg_K22.sam`
 
-where [fastSG2scaff.awk](https://github.com/adigenova/fast-sg/blob/master/misc/fastSG2scaff.awk) is a script provided in the FAST-SG source code. The result of the previous command is two SAM files **ultra_ont_raw.I2000.fast-sg_K22.fwd.sam** and **ultra_ont_raw.I2000.fast-sg_K22.rev.sam**. We need to split each of the synthetic libraries created by FAST-SG.
+where [fastSG2scaff.awk](https://github.com/adigenova/fast-sg/blob/master/misc/fastSG2scaff.awk) is a script provided with the FAST-SG source code. The result of the previous command are two SAM files **ultra_ont_raw.I2000.fast-sg_K22.fwd.sam** and **ultra_ont_raw.I2000.fast-sg_K22.rev.sam**. We need to split each of the synthetic libraries created by FAST-SG.
 
 ### Run ScaffMatch
 
