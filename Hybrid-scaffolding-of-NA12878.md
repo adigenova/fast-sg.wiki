@@ -1,4 +1,3 @@
-# Hybrid scaffolding of NA12878 
 
 ## Table of Contents
 
