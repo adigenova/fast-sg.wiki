@@ -30,7 +30,7 @@ Then we selected the contigs larger than 2kb using the following commands:
 `samtools faidx NA12878.asm.fa $(cat NA12878.asm.2kb.lst | xargs) > NA12878.asm.2kb.fa`
 
 ### Nanopore reads
-We downloaded the ultra-long nanopore reads ([rel4](https://github.com/nanopore-wgs-consortium/NA12878#rel4)) produced by [Jain et al](https://www.biorxiv.org/content/early/2017/04/20/128835) for NA12878. The flow cell used were the followings:
+We downloaded the ultra-long nanopore reads ([rel4](https://github.com/nanopore-wgs-consortium/NA12878/blob/master/Genome.md#rel4)) produced by [Jain et al](https://www.biorxiv.org/content/early/2017/04/20/128835) for NA12878. The flow cell used were the followings:
  
 | Flowcell | Kit      | FASTQ                                                                                       |
 |----------|----------|----------------------------------------------------------------------------------------------------|
